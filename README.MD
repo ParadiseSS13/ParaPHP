@@ -4,6 +4,7 @@ Docker container for PHP & NGINX with Paradise extensions.
 
 This dockerfile takes base PHP-FPM, adds nginx and supervisord Inside the `Dockerfile` is a line to install the extensions. It adds:
 
+- exif
 - gd
 - intl
 - mysqli

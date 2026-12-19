@@ -12,6 +12,7 @@ RUN docker-php-ext-configure gd --with-jpeg
 
 # Install extensions we need
 RUN docker-php-ext-install -j"$(nproc)" \
+    exif \
     gd \
     intl \
     mysqli \
