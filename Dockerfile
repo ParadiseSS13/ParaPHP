@@ -5,7 +5,10 @@ ENV SUPERCRONIC_VERSION=0.2.51
 USER root
 
 # Install deps
-RUN apk add --no-cache zlib-dev libpng-dev icu-dev libpq-dev linux-headers libzip-dev
+RUN apk add --no-cache zlib-dev libpng-dev libjpeg-turbo-dev icu-dev libpq-dev linux-headers libzip-dev
+
+# Configure GD to support jpegs
+RUN docker-php-ext-configure gd --with-jpeg
 
 # Install extensions we need
 RUN docker-php-ext-install -j"$(nproc)" \
